@@ -119,18 +119,43 @@ namespace LM.Controllers
 
 
         // ========== DELETE ==========
-        [HttpPost]
-        public async Task<IActionResult> Delete(int id)
+        [HttpGet]
+         public async Task<IActionResult> Delete(int id)
         {
-            var group = await _context.StudyGroups.FindAsync(id);
+            var group = await _context.StudyGroups
+                .Include(g => g.Grade)
+                .Include(g => g.GroupStudents)
+                    .ThenInclude(gs => gs.Student)
+                .FirstOrDefaultAsync(g => g.Id == id);
+
             if (group == null) return NotFound();
 
+            return View(group);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var group = await _context.StudyGroups
+                .Include(g => g.GroupStudents)
+                .FirstOrDefaultAsync(g => g.Id == id);
+
+            if (group == null) return NotFound();
+
+            // Remove all group students first
+            if (group.GroupStudents != null && group.GroupStudents.Any())
+            {
+                _context.GroupStudents.RemoveRange(group.GroupStudents);
+            }
+
+            // Remove the group
             _context.StudyGroups.Remove(group);
             await _context.SaveChangesAsync();
 
+            TempData["SuccessMessage"] = "Study group deleted successfully";
             return RedirectToAction("Index");
         }
-
         // ========== MANAGE STUDENTS ==========
         [HttpGet]
         public async Task<IActionResult> ManageStudents(int groupId)

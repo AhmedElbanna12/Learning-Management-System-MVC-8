@@ -1,20 +1,186 @@
 ﻿@model LM.Models.StudyGroup
-<link rel="stylesheet" href="~/css/Admin/admin-pages.css" />
+@{
+    ViewData["Title"] = "Delete Study Group";
+    Layout = null;
+}
 
-<div class="admin-page-container delete-page">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - EduLearn</title>
+    <link rel="stylesheet" href="~/css/Admin/admin-page2.css">
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header class="page-header">
+        <div class="container">
+            <div class="header-top">
+                <a href="/AdminDashboard/Index" class="brand-logo">
+                    <span class="logo-icon">📚</span>
+                    <span class="logo-text">EduLearn</span>
+                </a>
+                <div class="header-actions">
+                    <a href="/StudyGroup/Index" class="btn btn-outline">← Back to Groups</a>
+                    <a href="@Url.Action("Logout", "Account")" class="btn btn-secondary">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
 
-    <h2 class="page-title text-danger">Delete Study Group</h2>
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="delete-container">
+                <!-- Delete Confirmation Card -->
+                <div class="delete-card">
+                    <!-- Card Header -->
+                    <div class="delete-card-header">
+                        <div class="delete-icon-wrapper">
+                            <span class="delete-icon">⚠️</span>
+                        </div>
+                        <h2 class="delete-title">Delete Study Group</h2>
+                        <p class="delete-subtitle">This action cannot be undone</p>
+                    </div>
 
-    <div class="delete-warning-box">
-        <p>Are you sure you want to delete this group?</p>
-        <p><strong>@Model.Name</strong></p>
-        <p class="small">This action cannot be undone.</p>
-    </div>
+                    <!-- Warning Box -->
+                    <div class="delete-warning-box">
+                        <div class="warning-header">
+                            <span class="warning-icon">🚨</span>
+                            <span class="warning-text">Are you sure you want to delete this group?</span>
+                        </div>
+                        
+                        <div class="group-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Group Name:</span>
+                                <span class="detail-value">@Model.Name</span>
+                            </div>
+                            @if (!string.IsNullOrEmpty(Model.Description))
+                            {
+                                <div class="detail-item">
+                                    <span class="detail-label">Description:</span>
+                                    <span class="detail-value">@Model.Description</span>
+                                </div>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.Schedule))
+                            {
+                                <div class="detail-item">
+                                    <span class="detail-label">Schedule:</span>
+                                    <span class="detail-value">@Model.Schedule</span>
+                                </div>
+                            }
+                            <div class="detail-item">
+                                <span class="detail-label">Enrolled Students:</span>
+                                <span class="detail-value">@(Model.GroupStudents?.Count ?? 0) students</span>
+                            </div>
+                        </div>
 
-    <form asp-action="Delete" method="post">
-        <input type="hidden" asp-for="Id" />
+                        <div class="consequences-box">
+                            <h4 class="consequences-title">⚠️ What will happen:</h4>
+                            <ul class="consequences-list">
+                                <li>The study group will be permanently deleted</li>
+                                <li>All student enrollments will be removed</li>
+                                <li>Group history and data will be lost</li>
+                                <li>This action <strong>cannot be reversed</strong></li>
+                            </ul>
+                        </div>
+                    </div>
 
-        <button type="submit" class="btn-danger-admin">Confirm Delete</button>
-        <a href="/StudyGroup/Index" class="btn-secondary-admin">Cancel</a>
-    </form>
-</div>
+                    <!-- Delete Form -->
+                    <form asp-action="Delete" asp-controller="StudyGroup" method="post" class="delete-form" onsubmit="return confirmDelete();">
+                        <input type="hidden" asp-for="Id" />
+                        
+                        <!-- Confirmation Checkbox -->
+                        <div class="confirmation-checkbox">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="confirmCheckbox" class="checkbox-input" required />
+                                <span class="checkbox-text">I understand this action is permanent and cannot be undone</span>
+                            </label>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="delete-actions">
+                            <button type="submit" class="btn btn-danger btn-large" id="deleteBtn" disabled>
+                                <span class="btn-icon">🗑️</span>
+                                <span>Confirm Delete</span>
+                            </button>
+                            <a href="/StudyGroup/Index" class="btn btn-outline btn-large">
+                                <span class="btn-icon">✖️</span>
+                                <span>Cancel</span>
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Info Card -->
+                <div class="delete-info-card">
+                    <div class="info-card-icon">💡</div>
+                    <h3 class="info-card-title">Alternative Options</h3>
+                    <ul class="info-list">
+                        <li>Consider <strong>editing</strong> the group instead of deleting it</li>
+                        <li>You can remove all students first if needed</li>
+                        <li>Archive the group for future reference</li>
+                        <li>Export group data before deletion</li>
+                    </ul>
+                    <div class="alternative-actions">
+                        <a href="@Url.Action("Edit", "StudyGroup", new { id = Model.Id })" class="alt-action-btn">
+                            <span>✏️</span>
+                            <span>Edit Instead</span>
+                        </a>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+        <div class="container">
+            <p>&copy; 2024 EduLearn. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Enable delete button only when checkbox is checked
+        const confirmCheckbox = document.getElementById('confirmCheckbox');
+        const deleteBtn = document.getElementById('deleteBtn');
+
+        confirmCheckbox.addEventListener('change', function() {
+            deleteBtn.disabled = !this.checked;
+            
+            if (this.checked) {
+                deleteBtn.classList.add('enabled');
+            } else {
+                deleteBtn.classList.remove('enabled');
+            }
+        });
+
+        // Final confirmation dialog
+        function confirmDelete() {
+            const groupName = '@Model.Name';
+            const studentCount = @(Model.GroupStudents?.Count ?? 0);
+            
+            let message = `⚠️ FINAL WARNING ⚠️\n\n`;
+            message += `You are about to permanently delete "${groupName}"\n\n`;
+            
+            if (studentCount > 0) {
+                message += `This will remove ${studentCount} enrolled student(s).\n\n`;
+            }
+            
+            message += `This action CANNOT be undone.\n\n`;
+            message += `Type the group name to confirm: ${groupName}`;
+            
+            const userInput = prompt(message);
+            
+            if (userInput === groupName) {
+                return true;
+            } else {
+                alert('Group name does not match. Deletion cancelled.');
+                return false;
+            }
+        }
+    </script>
+</body>
+</html>

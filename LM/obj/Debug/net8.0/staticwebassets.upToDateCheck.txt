@@ -1,5 +1,8 @@
 wwwroot\css\Account\Login.css
 wwwroot\css\Account\Register.css
+wwwroot\css\Admin\admin-dashboard.css
+wwwroot\css\Admin\admin-page2.css
+wwwroot\css\Admin\admin-pages.css
 wwwroot\css\Home\home.css
 wwwroot\css\site.css
 wwwroot\favicon.ico
@@ -61,7 +64,5 @@ wwwroot\lib\jquery\dist\jquery.js
 wwwroot\lib\jquery\dist\jquery.min.js
 wwwroot\lib\jquery\dist\jquery.min.map
 wwwroot\lib\jquery\LICENSE.txt
-wwwroot\css\Admin\admin-dashboard.css
-wwwroot\css\Admin\admin-pages.css
-wwwroot\css\Admin\admin-page2.css
+wwwroot\uploads\materials\0079e65a-6103-4674-8272-d77e3f0d9f3e.pdf
 wwwroot\uploads\materials\7837cc59-421a-450a-ab6d-01339ffc3359.pdf

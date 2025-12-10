@@ -149,3 +149,4 @@ E:\projects\mvc\LM\LM\obj\Debug\net8.0\refint\LM.dll
 E:\projects\mvc\LM\LM\obj\Debug\net8.0\LM.pdb
 E:\projects\mvc\LM\LM\obj\Debug\net8.0\LM.genruntimeconfig.cache
 E:\projects\mvc\LM\LM\obj\Debug\net8.0\ref\LM.dll
+E:\projects\mvc\LM\LM\obj\Debug\net8.0\LM.sourcelink.json

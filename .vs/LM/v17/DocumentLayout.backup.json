@@ -3,44 +3,40 @@
   "WorkspaceRootPath": "E:\\projects\\mvc\\LM\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|e:\\projects\\mvc\\lm\\lm\\controllers\\materialscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|solutionrelative:lm\\controllers\\materialscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|e:\\projects\\mvc\\lm\\lm\\views\\studygroup\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|solutionrelative:lm\\views\\studygroup\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|e:\\projects\\mvc\\lm\\lm\\views\\materials\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|solutionrelative:lm\\views\\materials\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|e:\\projects\\mvc\\lm\\lm\\controllers\\studygroupcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|solutionrelative:lm\\controllers\\studygroupcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|e:\\projects\\mvc\\lm\\lm\\models\\grade.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|solutionrelative:lm\\models\\grade.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|e:\\projects\\mvc\\lm\\lm\\views\\studygroup\\managestudents.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|solutionrelative:lm\\views\\studygroup\\managestudents.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|e:\\projects\\mvc\\lm\\lm\\models\\material.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|solutionrelative:lm\\models\\material.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|e:\\projects\\mvc\\lm\\lm\\views\\studygroup\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|solutionrelative:lm\\views\\studygroup\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|e:\\projects\\mvc\\lm\\lm\\views\\materials\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|solutionrelative:lm\\views\\materials\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|e:\\projects\\mvc\\lm\\lm\\views\\studygroup\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|solutionrelative:lm\\views\\studygroup\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|e:\\projects\\mvc\\lm\\lm\\views\\materials\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|solutionrelative:lm\\views\\materials\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|e:\\projects\\mvc\\lm\\lm\\controllers\\admindashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|solutionrelative:lm\\controllers\\admindashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|e:\\projects\\mvc\\lm\\lm\\views\\studygroup\\grades.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|solutionrelative:lm\\views\\studygroup\\grades.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|e:\\projects\\mvc\\lm\\lm\\views\\studygroup\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|solutionrelative:lm\\views\\studygroup\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|e:\\projects\\mvc\\lm\\lm\\wwwroot\\css\\admin\\admin-page2.css||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|solutionrelative:lm\\wwwroot\\css\\admin\\admin-page2.css||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|e:\\projects\\mvc\\lm\\lm\\views\\studygroup\\creategrade.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|solutionrelative:lm\\views\\studygroup\\creategrade.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|e:\\projects\\mvc\\lm\\lm\\views\\admindashboard\\createrole.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|solutionrelative:lm\\views\\admindashboard\\createrole.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|e:\\projects\\mvc\\lm\\lm\\viewmodel\\groupviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EA6DA0CA-E978-40C1-8857-4F311B0F8372}|LM\\LM.csproj|solutionrelative:lm\\viewmodel\\groupviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -50,136 +46,123 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Grade.cs",
-              "DocumentMoniker": "E:\\projects\\mvc\\LM\\LM\\Models\\Grade.cs",
-              "RelativeDocumentMoniker": "LM\\Models\\Grade.cs",
-              "ToolTip": "E:\\projects\\mvc\\LM\\LM\\Models\\Grade.cs",
-              "RelativeToolTip": "LM\\Models\\Grade.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAA3AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-10T00:34:49.203Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "AdminDashboardController.cs",
-              "DocumentMoniker": "E:\\projects\\mvc\\LM\\LM\\Controllers\\AdminDashboardController.cs",
-              "RelativeDocumentMoniker": "LM\\Controllers\\AdminDashboardController.cs",
-              "ToolTip": "E:\\projects\\mvc\\LM\\LM\\Controllers\\AdminDashboardController.cs",
-              "RelativeToolTip": "LM\\Controllers\\AdminDashboardController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-10T00:11:58.413Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Material.cs",
-              "DocumentMoniker": "E:\\projects\\mvc\\LM\\LM\\Models\\Material.cs",
-              "RelativeDocumentMoniker": "LM\\Models\\Material.cs",
-              "ToolTip": "E:\\projects\\mvc\\LM\\LM\\Models\\Material.cs",
-              "RelativeToolTip": "LM\\Models\\Material.cs",
-              "ViewState": "AgIAAAcAAAAAAAAAAAA6wBcAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-09T19:56:00.868Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "MaterialsController.cs",
-              "DocumentMoniker": "E:\\projects\\mvc\\LM\\LM\\Controllers\\MaterialsController.cs",
-              "RelativeDocumentMoniker": "LM\\Controllers\\MaterialsController.cs",
-              "ToolTip": "E:\\projects\\mvc\\LM\\LM\\Controllers\\MaterialsController.cs",
-              "RelativeToolTip": "LM\\Controllers\\MaterialsController.cs",
-              "ViewState": "AgIAAHoAAAAAAAAAAAAcwKEAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-09T19:55:18.384Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Create.cshtml",
-              "DocumentMoniker": "E:\\projects\\mvc\\LM\\LM\\Views\\Materials\\Create.cshtml",
-              "RelativeDocumentMoniker": "LM\\Views\\Materials\\Create.cshtml",
-              "ToolTip": "E:\\projects\\mvc\\LM\\LM\\Views\\Materials\\Create.cshtml",
-              "RelativeToolTip": "LM\\Views\\Materials\\Create.cshtml",
-              "ViewState": "AgIAACcAAAAAAAAAAAAAABIAAAAkAAAAAAAAAA==",
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "E:\\projects\\mvc\\LM\\LM\\Views\\StudyGroup\\Delete.cshtml",
+              "RelativeDocumentMoniker": "LM\\Views\\StudyGroup\\Delete.cshtml",
+              "ToolTip": "E:\\projects\\mvc\\LM\\LM\\Views\\StudyGroup\\Delete.cshtml",
+              "RelativeToolTip": "LM\\Views\\StudyGroup\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAA4AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-12-09T19:41:30.245Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Edit.cshtml",
-              "DocumentMoniker": "E:\\projects\\mvc\\LM\\LM\\Views\\Materials\\Edit.cshtml",
-              "RelativeDocumentMoniker": "LM\\Views\\Materials\\Edit.cshtml",
-              "ToolTip": "E:\\projects\\mvc\\LM\\LM\\Views\\Materials\\Edit.cshtml",
-              "RelativeToolTip": "LM\\Views\\Materials\\Edit.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-12-09T19:41:24.967Z",
+              "WhenOpened": "2025-12-10T02:28:53.21Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "E:\\projects\\mvc\\LM\\LM\\Views\\Materials\\Index.cshtml",
-              "RelativeDocumentMoniker": "LM\\Views\\Materials\\Index.cshtml",
-              "ToolTip": "E:\\projects\\mvc\\LM\\LM\\Views\\Materials\\Index.cshtml",
-              "RelativeToolTip": "LM\\Views\\Materials\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAHAAAAAAAAAA==",
+              "Title": "Grades.cshtml",
+              "DocumentMoniker": "E:\\projects\\mvc\\LM\\LM\\Views\\StudyGroup\\Grades.cshtml",
+              "RelativeDocumentMoniker": "LM\\Views\\StudyGroup\\Grades.cshtml",
+              "ToolTip": "E:\\projects\\mvc\\LM\\LM\\Views\\StudyGroup\\Grades.cshtml",
+              "RelativeToolTip": "LM\\Views\\StudyGroup\\Grades.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-12-09T19:40:26.972Z",
+              "WhenOpened": "2025-12-10T02:22:58.496Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "admin-page2.css",
-              "DocumentMoniker": "E:\\projects\\mvc\\LM\\LM\\wwwroot\\css\\Admin\\admin-page2.css",
-              "RelativeDocumentMoniker": "LM\\wwwroot\\css\\Admin\\admin-page2.css",
-              "ToolTip": "E:\\projects\\mvc\\LM\\LM\\wwwroot\\css\\Admin\\admin-page2.css",
-              "RelativeToolTip": "LM\\wwwroot\\css\\Admin\\admin-page2.css",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADgEAAAjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2025-12-09T20:11:45.72Z",
+              "DocumentIndex": 4,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "E:\\projects\\mvc\\LM\\LM\\Views\\StudyGroup\\Edit.cshtml",
+              "RelativeDocumentMoniker": "LM\\Views\\StudyGroup\\Edit.cshtml",
+              "ToolTip": "E:\\projects\\mvc\\LM\\LM\\Views\\StudyGroup\\Edit.cshtml",
+              "RelativeToolTip": "LM\\Views\\StudyGroup\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-10T02:14:31.555Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 1,
+              "Title": "StudyGroupController.cs",
+              "DocumentMoniker": "E:\\projects\\mvc\\LM\\LM\\Controllers\\StudyGroupController.cs",
+              "RelativeDocumentMoniker": "LM\\Controllers\\StudyGroupController.cs",
+              "ToolTip": "E:\\projects\\mvc\\LM\\LM\\Controllers\\StudyGroupController.cs",
+              "RelativeToolTip": "LM\\Controllers\\StudyGroupController.cs",
+              "ViewState": "AgIAAHQAAAAAAAAAAAAIwHsAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-10T01:45:47.537Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\projects\\mvc\\LM\\LM\\Views\\StudyGroup\\Index.cshtml",
+              "RelativeDocumentMoniker": "LM\\Views\\StudyGroup\\Index.cshtml",
+              "ToolTip": "E:\\projects\\mvc\\LM\\LM\\Views\\StudyGroup\\Index.cshtml",
+              "RelativeToolTip": "LM\\Views\\StudyGroup\\Index.cshtml",
+              "ViewState": "AgIAADgAAAAAAAAAAAAUwE0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-10T02:09:30.203Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ManageStudents.cshtml",
+              "DocumentMoniker": "E:\\projects\\mvc\\LM\\LM\\Views\\StudyGroup\\ManageStudents.cshtml",
+              "RelativeDocumentMoniker": "LM\\Views\\StudyGroup\\ManageStudents.cshtml",
+              "ToolTip": "E:\\projects\\mvc\\LM\\LM\\Views\\StudyGroup\\ManageStudents.cshtml",
+              "RelativeToolTip": "LM\\Views\\StudyGroup\\ManageStudents.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-10T02:14:51.451Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "Create.cshtml",
               "DocumentMoniker": "E:\\projects\\mvc\\LM\\LM\\Views\\StudyGroup\\Create.cshtml",
               "RelativeDocumentMoniker": "LM\\Views\\StudyGroup\\Create.cshtml",
               "ToolTip": "E:\\projects\\mvc\\LM\\LM\\Views\\StudyGroup\\Create.cshtml",
               "RelativeToolTip": "LM\\Views\\StudyGroup\\Create.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAA0AAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAABDAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-12-09T19:40:51.415Z",
+              "WhenOpened": "2025-12-10T01:44:49.485Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "CreateRole.cshtml",
-              "DocumentMoniker": "E:\\projects\\mvc\\LM\\LM\\Views\\AdminDashboard\\CreateRole.cshtml",
-              "RelativeDocumentMoniker": "LM\\Views\\AdminDashboard\\CreateRole.cshtml",
-              "ToolTip": "E:\\projects\\mvc\\LM\\LM\\Views\\AdminDashboard\\CreateRole.cshtml",
-              "RelativeToolTip": "LM\\Views\\AdminDashboard\\CreateRole.cshtml",
-              "ViewState": "AgIAAC0AAAAAAAAAAAAUwEIAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 7,
+              "Title": "CreateGrade.cshtml",
+              "DocumentMoniker": "E:\\projects\\mvc\\LM\\LM\\Views\\StudyGroup\\CreateGrade.cshtml",
+              "RelativeDocumentMoniker": "LM\\Views\\StudyGroup\\CreateGrade.cshtml",
+              "ToolTip": "E:\\projects\\mvc\\LM\\LM\\Views\\StudyGroup\\CreateGrade.cshtml",
+              "RelativeToolTip": "LM\\Views\\StudyGroup\\CreateGrade.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-12-09T19:44:43.743Z",
+              "WhenOpened": "2025-12-10T02:09:45.423Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "GroupViewModel.cs",
+              "DocumentMoniker": "E:\\projects\\mvc\\LM\\LM\\ViewModel\\GroupViewModel.cs",
+              "RelativeDocumentMoniker": "LM\\ViewModel\\GroupViewModel.cs",
+              "ToolTip": "E:\\projects\\mvc\\LM\\LM\\ViewModel\\GroupViewModel.cs",
+              "RelativeToolTip": "LM\\ViewModel\\GroupViewModel.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-10T01:26:16.419Z",
               "EditorCaption": ""
             }
           ]

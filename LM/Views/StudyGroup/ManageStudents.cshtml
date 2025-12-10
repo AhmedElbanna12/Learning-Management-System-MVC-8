@@ -1,94 +1,263 @@
 ﻿@model LM.Models.StudyGroup
-
 @{
     ViewData["Title"] = "Manage Students - " + Model.Name;
+    Layout = null;
 }
 
-<link rel="stylesheet" href="~/css/Admin/admin-pages.css" />
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - EduLearn</title>
+    <link rel="stylesheet" href="~/css/Admin/admin-pages.css">
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header class="page-header">
+        <div class="container">
+            <div class="header-top">
+                <a href="/AdminDashboard/Index" class="brand-logo">
+                    <span class="logo-icon">📚</span>
+                    <span class="logo-text">EduLearn</span>
+                </a>
+                <div class="header-actions">
+                    <a href="/StudyGroup/Index" class="btn btn-outline">← Back to Groups</a>
+                    <a href="@Url.Action("Logout", "Account")" class="btn btn-secondary">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
 
-<div class="admin-page-container">
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Title Section -->
+            <div class="page-title-section">
+                <div class="title-content">
+                    <h1 class="page-title">Manage Students</h1>
+                    <p class="page-description">@Model.Name</p>
+                </div>
+                <div class="group-info-badges">
+                    <span class="info-badge">
+                        <span class="badge-icon">👥</span>
+                        <span>@(Model.GroupStudents?.Count ?? 0) Students</span>
+                    </span>
+                    <span class="info-badge">
+                        <span class="badge-icon">🎓</span>
+                        <span>@(Model.Grade?.Name ?? "N/A")</span>
+                    </span>
+                </div>
+            </div>
 
-    <h2 class="page-title">Manage Students - @Model.Name</h2>
+            <!-- Current Students Section -->
+            <div class="students-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="section-icon">✓</span>
+                        <span>Enrolled Students</span>
+                    </h2>
+                    <span class="students-count">@(Model.GroupStudents?.Count ?? 0) members</span>
+                </div>
 
-    <!-- Current Students in Group -->
-    <section>
-        <h3>Students in this Group</h3>
+                @if (Model.GroupStudents != null && Model.GroupStudents.Any())
+                {
+                    <div class="table-card">
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <div class="th-content">
+                                                <span class="th-icon">👤</span>
+                                                <span>Name</span>
+                                            </div>
+                                        </th>
+                                        <th>
+                                            <div class="th-content">
+                                                <span class="th-icon">📧</span>
+                                                <span>Email</span>
+                                            </div>
+                                        </th>
+                                        <th>
+                                            <div class="th-content">
+                                                <span class="th-icon">📅</span>
+                                                <span>Enrolled At</span>
+                                            </div>
+                                        </th>
+                                        <th>
+                                            <div class="th-content">
+                                                <span class="th-icon">⚙️</span>
+                                                <span>Action</span>
+                                            </div>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var gs in Model.GroupStudents)
+                                    {
+                                        <tr class="table-row">
+                                            <td>
+                                                <div class="cell-content">
+                                                    <div class="user-avatar">@gs.Student.FullName.Substring(0, 1).ToUpper()</div>
+                                                    <span class="user-name">@gs.Student.FullName</span>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="cell-content">
+                                                    <span class="user-email">@gs.Student.Email</span>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="cell-content">
+                                                    <span class="date-text">@gs.EnrolledAt.ToString("MMM dd, yyyy")</span>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="cell-content actions-cell">
+                                                    <form asp-action="RemoveStudent" method="post" style="display:inline;"
+                                                          onsubmit="return confirm('Are you sure you want to remove @gs.Student.FullName from this group?');">
+                                                        <input type="hidden" name="groupId" value="@Model.Id" />
+                                                        <input type="hidden" name="studentId" value="@gs.StudentId" />
+                                                        <button type="submit" class="action-btn btn-delete" title="Remove Student">
+                                                            <span class="action-icon">🗑️</span>
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="empty-state-card">
+                        <span class="empty-icon">👥</span>
+                        <p class="empty-text">No students enrolled yet</p>
+                        <small class="empty-hint">Add students from the list below</small>
+                    </div>
+                }
+            </div>
 
-        @if (Model.GroupStudents != null && Model.GroupStudents.Any())
-        {
-            <table class="admin-table">
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Email</th>
-                        <th>Enrolled At</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var gs in Model.GroupStudents)
+            <!-- Add Students Section -->
+            <div class="students-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="section-icon">➕</span>
+                        <span>Available Students</span>
+                    </h2>
+                    <div class="search-container search-small">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="searchStudents" class="search-input" placeholder="Search students...">
+                    </div>
+                </div>
+
+                @if (ViewBag.AllStudents != null)
+                {
+                    var allStudents = ViewBag.AllStudents as List<LM.Models.User>;
+                    var availableStudents = allStudents.Where(s => !(Model.GroupStudents?.Any(gs => gs.StudentId == s.Id) ?? false)).ToList();
+
+                    @if (availableStudents.Any())
                     {
-                        <tr>
-                            <td>@gs.Student.FullName</td>
-                            <td>@gs.Student.Email</td>
-                            <td>@gs.EnrolledAt.ToString("yyyy-MM-dd")</td>
-                            <td>
-                                <form asp-action="RemoveStudent" method="post">
-                                    <input type="hidden" name="groupId" value="@Model.Id" />
-                                    <input type="hidden" name="studentId" value="@gs.StudentId" />
-                                    <button type="submit" class="btn-danger-admin">Remove</button>
-                                </form>
-                            </td>
-                        </tr>
+                        <div class="table-card">
+                            <div class="table-wrapper">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                <div class="th-content">
+                                                    <span class="th-icon">👤</span>
+                                                    <span>Name</span>
+                                                </div>
+                                            </th>
+                                            <th>
+                                                <div class="th-content">
+                                                    <span class="th-icon">📧</span>
+                                                    <span>Email</span>
+                                                </div>
+                                            </th>
+                                            <th>
+                                                <div class="th-content">
+                                                    <span class="th-icon">⚙️</span>
+                                                    <span>Action</span>
+                                                </div>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="availableStudentsTable">
+                                        @foreach (var student in availableStudents)
+                                        {
+                                            <tr class="table-row student-row">
+                                                <td>
+                                                    <div class="cell-content">
+                                                        <div class="user-avatar">@student.FullName.Substring(0, 1).ToUpper()</div>
+                                                        <span class="user-name">@student.FullName</span>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="cell-content">
+                                                        <span class="user-email">@student.Email</span>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="cell-content actions-cell">
+                                                        <form asp-action="AddStudent" method="post" style="display:inline;">
+                                                            <input type="hidden" name="groupId" value="@Model.Id" />
+                                                            <input type="hidden" name="studentId" value="@student.Id" />
+                                                            <button type="submit" class="action-btn btn-add" title="Add Student">
+                                                                <span class="action-icon">➕</span>
+                                                            </button>
+                                                        </form>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                     }
-                </tbody>
-            </table>
-        }
-        else
-        {
-            <p>No students enrolled yet.</p>
-        }
-    </section>
-
-    <hr />
-
-    <!-- Add Students -->
-    <section>
-        <h3>Add Students</h3>
-
-        @if (ViewBag.AllStudents != null)
-        {
-            <table class="admin-table">
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Email</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var student in ViewBag.AllStudents as List<LM.Models.User>)
+                    else
                     {
-                        var alreadyEnrolled = Model.GroupStudents?.Any(gs => gs.StudentId == student.Id) ?? false;
-                        if (!alreadyEnrolled)
-                        {
-                            <tr>
-                                <td>@student.FullName</td>
-                                <td>@student.Email</td>
-                                <td>
-                                    <form asp-action="AddStudent" method="post">
-                                        <input type="hidden" name="groupId" value="@Model.Id" />
-                                        <input type="hidden" name="studentId" value="@student.Id" />
-                                        <button type="submit" class="btn-primary-admin">Add</button>
-                                    </form>
-                                </td>
-                            </tr>
-                        }
+                        <div class="empty-state-card">
+                            <span class="empty-icon">✓</span>
+                            <p class="empty-text">All students are already enrolled</p>
+                            <small class="empty-hint">Great! Everyone is in the group</small>
+                        </div>
                     }
-                </tbody>
-            </table>
-        }
-    </section>
+                }
+                else
+                {
+                    <div class="empty-state-card">
+                        <span class="empty-icon">👥</span>
+                        <p class="empty-text">No students available</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </main>
 
-    <a href="/StudyGroup/Index" class="btn-secondary-admin mt-3">Back to Groups</a>
-</div>
+    <!-- Footer -->
+    <footer class="page-footer">
+        <div class="container">
+            <p>&copy; 2024 EduLearn. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Search functionality for available students
+        document.getElementById('searchStudents').addEventListener('keyup', function() {
+            const searchValue = this.value.toLowerCase();
+            const rows = document.querySelectorAll('#availableStudentsTable .student-row');
+
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchValue) ? '' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>

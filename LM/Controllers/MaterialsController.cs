@@ -105,61 +105,59 @@ namespace LM.Controllers
             ViewBag.Grades = await _context.Grades.ToListAsync();
             return View(material);
         }
-
         [HttpPost]
         public async Task<IActionResult> Edit(Material model, IFormFile? file)
         {
             ViewBag.Grades = await _context.Grades.ToListAsync();
 
+            // إزالة الحقول اللي بتسبب مشاكل ModelState
+            ModelState.Remove("Grade");
+            ModelState.Remove("FileUrl");
+
             if (!ModelState.IsValid)
+            {
                 return View(model);
+            }
 
-            // 1️⃣ جبنا النسخة الأصلية من الداتا
             var originalMaterial = await _context.Materials.FirstOrDefaultAsync(x => x.Id == model.Id);
-            if (originalMaterial == null)
-                return NotFound();
+            if (originalMaterial == null) return NotFound();
 
-            // 2️⃣ تحديث الحقول المسموح بتعديلها فقط
+            // تحديث الحقول المسموح بها
             originalMaterial.Title = model.Title;
             originalMaterial.Description = model.Description;
             originalMaterial.MaterialType = model.MaterialType;
             originalMaterial.GradeId = model.GradeId;
             originalMaterial.OrderIndex = model.OrderIndex;
 
-            // 3️⃣ لو فيه فايل جديد → ارفع واعمل replace
+            // رفع ملف جديد لو موجود
             if (file != null && file.Length > 0)
             {
                 var uploadsFolder = Path.Combine(_env.WebRootPath, "uploads/materials");
+                if (!Directory.Exists(uploadsFolder)) Directory.CreateDirectory(uploadsFolder);
 
-                if (!Directory.Exists(uploadsFolder))
-                    Directory.CreateDirectory(uploadsFolder);
-
-                var uniqueFileName = Guid.NewGuid().ToString() + Path.GetExtension(file.FileName);
+                var uniqueFileName = Guid.NewGuid() + Path.GetExtension(file.FileName);
                 var filePath = Path.Combine(uploadsFolder, uniqueFileName);
 
-                using (var fileStream = new FileStream(filePath, FileMode.Create))
+                using (var fs = new FileStream(filePath, FileMode.Create))
                 {
-                    await file.CopyToAsync(fileStream);
+                    await file.CopyToAsync(fs);
                 }
 
-                // حذف الملف القديم من السيرفر
+                // حذف الملف القديم لو موجود
                 if (!string.IsNullOrEmpty(originalMaterial.FileUrl))
                 {
-                    var oldFilePath = Path.Combine(_env.WebRootPath, originalMaterial.FileUrl.TrimStart('/'));
-                    if (System.IO.File.Exists(oldFilePath))
-                        System.IO.File.Delete(oldFilePath);
+                    var oldPath = Path.Combine(_env.WebRootPath, originalMaterial.FileUrl.TrimStart('/').Replace("/", "\\"));
+                    if (System.IO.File.Exists(oldPath)) System.IO.File.Delete(oldPath);
                 }
 
-                // تحديث الرابط الجديد
                 originalMaterial.FileUrl = "/uploads/materials/" + uniqueFileName;
             }
 
-            // 4️⃣ حفظ التعديلات
             await _context.SaveChangesAsync();
-
             TempData["SuccessMessage"] = "Material updated successfully!";
             return RedirectToAction("Index");
         }
+
         // ========== DELETE MATERIAL ==========
         public async Task<IActionResult> Delete(int id)
         {
