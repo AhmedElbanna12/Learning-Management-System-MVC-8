@@ -1,0 +1,77 @@
+﻿@model IEnumerable<LM.Models.StudyGroup>
+@{
+    ViewData["Title"] = "All Study Groups";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - EduLearn Admin</title>
+    <link rel="stylesheet" href="~/css/Admin/admin-pages.css">
+</head>
+<body>
+    <header class="page-header">
+        <div class="container">
+            <div class="header-top">
+                <a href="/AdminDashboard/Index" class="brand-logo">
+                    <span class="logo-icon">📚</span>
+                    <span class="logo-text">EduLearn</span>
+                </a>
+                <div class="header-actions">
+                    <a href="/AdminDashboard/Index" class="btn btn-outline">← Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-title-section">
+                <div class="title-content">
+                    <h1 class="page-title">All Study Groups</h1>
+                    <p class="page-description">Manage all study groups</p>
+                </div>
+                <a href="/StudyGroup/Create" class="btn btn-primary btn-large">
+                    <span class="btn-icon">➕</span>
+                    <span>Create New Group/span>
+                </a>
+            </div>
+
+            <div class="table-card">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Grade</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var group in Model)
+                            {
+                                <tr class="table-row">
+                                    <td>@group.Name</td>
+                                    <td>@group.Grade.Name</td>
+                                    <td>@group.StartDate.ToString("yyyy-MM-dd")</td>
+                                    <td>@group.EndDate.ToString("yyyy-MM-dd")</td>
+                                    <td class="cell-content actions-cell">
+                                        <a href="/StudyGroup/Edit/@group.Id" class="action-btn btn-edit" title="Edit Group">✏️</a>
+                                        <a href="/StudyGroup/Delete/@group.Id" class="action-btn btn-delete" onclick="return confirm('Are you sure?')" title="Delete Group">🗑️</a>
+                                        <a href="/StudyGroup/ManageStudents?groupId=@group.Id" class="action-btn btn-outline" title="Manage Students">👥</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

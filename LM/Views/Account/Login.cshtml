@@ -1,0 +1,97 @@
+﻿@using LM.ViewModel
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - EduLearn</title>
+    <link rel="stylesheet" href="~/css/Account/Login.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-wrapper">
+            <!-- Left Side - Branding -->
+            <div class="auth-side">
+                <div class="auth-side-content">
+                    <a href="@Url.Action("Index", "Home")" class="auth-logo">
+                        <span class="logo-icon">📚</span>
+                        <span class="logo-text">EduLearn</span>
+                    </a>
+                    <h2 class="auth-side-title">Welcome Back!</h2>
+                    <p class="auth-side-subtitle">Sign in to continue your learning journey and access all your study materials.</p>
+                    <div class="auth-side-illustration">
+                        <span class="illustration-emoji">🎓</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Login Form -->
+            <div class="auth-form-side">
+                <div class="auth-form-container">
+                    <div class="auth-form-header">
+                        <h1 class="auth-form-title">Sign In</h1>
+                        <p class="auth-form-subtitle">Enter your credentials to access your account</p>
+                    </div>
+
+                    <form asp-action="Login" asp-controller="Account" method="post" class="auth-form">
+                        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+                        <div class="form-group">
+                            <label asp-for="Email" class="form-label">Email Address</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">📧</span>
+                                <input asp-for="Email" type="email" class="form-input" placeholder="Enter your email" required />
+                            </div>
+                            <span asp-validation-for="Email" class="validation-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Password" class="form-label">Password</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🔒</span>
+                                <input asp-for="Password" type="password" class="form-input" placeholder="Enter your password" required />
+                            </div>
+                            <span asp-validation-for="Password" class="validation-message"></span>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="RememberMe" class="checkbox-input" />
+                                <span class="checkbox-text">Remember me</span>
+                            </label>
+                            <a href="@Url.Action("ForgotPassword", "Account")" class="forgot-password">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span>Sign In</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+
+                        <div class="auth-divider">
+                            <span>Don't have an account?</span>
+                        </div>
+
+                        <a href="@Url.Action("Register", "Account")" class="btn btn-secondary btn-full">
+                            Create New Account
+                        </a>
+                    </form>
+
+                    <div class="auth-footer">
+                        <a href="@Url.Action("Index", "Home")" class="footer-link">← Back to Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
+</body>
+</html>

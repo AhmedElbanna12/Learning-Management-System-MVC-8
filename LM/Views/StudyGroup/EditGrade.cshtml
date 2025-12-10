@@ -1,0 +1,36 @@
+﻿@model LM.Models.Grade
+@{
+    ViewData["Title"] = "Edit Grade";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="~/css/Admin/admin-pages.css" />
+    <title>Edit Grade</title>
+</head>
+
+<body>
+
+    <main class="main-content">
+        <div class="container">
+
+            <h1 class="page-title">Edit Grade</h1>
+
+            <form method="post" class="form-card">
+
+                <input type="hidden" name="Id" value="@Model.Id" />
+
+                <label class="form-label">Grade Name</label>
+                <input class="form-input" type="text" name="Name" value="@Model.Name" required />
+
+                <button class="btn btn-primary btn-large" type="submit">Save</button>
+            </form>
+
+        </div>
+    </main>
+
+</body>
+</html>

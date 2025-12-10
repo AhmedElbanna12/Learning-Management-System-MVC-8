@@ -1,0 +1,34 @@
+﻿@model LM.Models.Grade
+@{
+    ViewData["Title"] = "Create Grade";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="~/css/Admin/admin-pages.css" />
+    <title>Create Grade</title>
+</head>
+
+<body>
+
+    <main class="main-content">
+        <div class="container">
+
+            <h1 class="page-title">Create New Grade</h1>
+
+            <form method="post" class="form-card">
+
+                <label class="form-label">Grade Name</label>
+                <input class="form-input" type="text" name="Name" required />
+
+                <button class="btn btn-primary btn-large" type="submit">Create</button>
+            </form>
+
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,283 @@
+﻿@model LM.Models.Material
+@{
+    ViewData["Title"] = "Create Material";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - EduLearn</title>
+    <link rel="stylesheet" href="~/css/Admin/admin-page2.css">
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header class="page-header">
+        <div class="container">
+            <div class="header-top">
+                <a href="/AdminDashboard/Index" class="brand-logo">
+                    <span class="logo-icon">📚</span>
+                    <span class="logo-text">EduLearn</span>
+                </a>
+                <div class="header-actions">
+                    <a href="@Url.Action("Index", "Materials")" class="btn btn-outline">← Back to Materials</a>
+                    <a href="@Url.Action("Logout", "Account")" class="btn btn-secondary">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="form-container">
+                <!-- Form Card -->
+                <div class="form-card">
+                    <!-- Form Header -->
+                    <div class="form-card-header">
+                        <div class="form-icon-wrapper">
+                            <span class="form-icon">📁</span>
+                        </div>
+                        <h2 class="form-title">Add New Material</h2>
+                        <p class="form-description">Upload videos or PDF files for students</p>
+                    </div>
+
+                    <!-- Form Body -->
+                    <form asp-action="Create" asp-controller="Materials" method="post" enctype="multipart/form-data" class="user-form">
+                        <!-- Show All Validation Errors -->
+                        @if (!ViewData.ModelState.IsValid)
+                        {
+                            <div class="validation-summary">
+                                <ul>
+                                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                                    {
+                                        <li>@error.ErrorMessage</li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <span class="label-icon">📝</span>
+                                    <span class="label-text">Title *</span>
+                                </label>
+                                <input asp-for="Title"
+                                       class="form-input"
+                                       placeholder="e.g., Introduction to Mathematics"
+                                       required />
+                                <span asp-validation-for="Title" class="validation-error"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <span class="label-icon">📄</span>
+                                    <span class="label-text">Description (Optional)</span>
+                                </label>
+                                <textarea asp-for="Description"
+                                          class="form-input form-textarea"
+                                          rows="3"
+                                          placeholder="Brief description of this material..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <span class="label-icon">📁</span>
+                                    <span class="label-text">Material Type *</span>
+                                </label>
+                                <select asp-for="MaterialType" class="form-select" required>
+                                    <option value="">-- Select Type --</option>
+                                    <option value="Video">🎥 Video</option>
+                                    <option value="PDF">📄 PDF Document</option>
+                                </select>
+                                <span asp-validation-for="MaterialType" class="validation-error"></span>
+                                <small class="form-hint">Choose whether this is a video or PDF file</small>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <span class="label-icon">📎</span>
+                                    <span class="label-text">Upload File *</span>
+                                </label>
+                                <input type="file"
+                                       name="file"
+                                       id="fileInput"
+                                       class="form-input file-input"
+                                       accept=".pdf,.mp4,.avi,.mov"
+                                       required />
+                                <small class="form-hint" id="fileHint">Accepted formats: PDF, MP4, AVI, MOV (Max 100MB)</small>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <span class="label-icon">🎓</span>
+                                    <span class="label-text">Grade *</span>
+                                </label>
+                                <select asp-for="GradeId" class="form-select" required>
+                                    <option value="">-- Select Grade --</option>
+                                    @if (ViewBag.Grades != null)
+                                    {
+                                        @foreach (var grade in ViewBag.Grades)
+                                        {
+                                            <option value="@grade.Id">@grade.Name</option>
+                                        }
+                                    }
+                                </select>
+                                <span asp-validation-for="GradeId" class="validation-error"></span>
+                                <small class="form-hint">Select which grade can access this material</small>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <span class="label-icon">#️⃣</span>
+                                    <span class="label-text">Order Index</span>
+                                </label>
+                                <input asp-for="OrderIndex"
+                                       type="number"
+                                       class="form-input"
+                                       value="0"
+                                       min="0"
+                                       placeholder="0" />
+                                <small class="form-hint">Lower numbers appear first (0 = highest priority)</small>
+                            </div>
+                        </div>
+
+                        <!-- Info Box -->
+                        <div class="form-info-box">
+                            <span class="info-box-icon">💡</span>
+                            <div class="info-box-content">
+                                <strong>Upload Tips:</strong>
+                                <ul class="info-box-list">
+                                    <li>Use clear, descriptive titles for easy searching</li>
+                                    <li>Video files should be in MP4 format for best compatibility</li>
+                                    <li>PDF files should be optimized for web viewing</li>
+                                    <li>Order index helps organize materials in sequence</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-large" id="submitBtn">
+                                <span class="btn-icon">✓</span>
+                                <span>Create Material</span>
+                            </button>
+                            <a href="@Url.Action("Index", "Materials")" class="btn btn-outline btn-large">
+                                <span>Cancel</span>
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Side Info -->
+                <div class="side-info">
+                    <div class="info-card">
+                        <div class="info-card-icon">📊</div>
+                        <h3 class="info-card-title">Material Guidelines</h3>
+                        <ul class="info-list">
+                            <li>Videos: MP4, AVI, MOV formats</li>
+                            <li>PDFs: Optimized and compressed</li>
+                            <li>Maximum file size: 100MB</li>
+                            <li>Use descriptive titles</li>
+                            <li>Organize by order index</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-card-icon">🎯</div>
+                        <h3 class="info-card-title">Best Practices</h3>
+                        <ul class="info-list">
+                            <li>Add clear descriptions</li>
+                            <li>Categorize by grade level</li>
+                            <li>Use sequential ordering</li>
+                            <li>Test files before uploading</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+        <div class="container">
+            <p>&copy; 2024 EduLearn. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // File input preview and validation
+        const fileInput = document.getElementById('fileInput');
+        const fileHint = document.getElementById('fileHint');
+        const submitBtn = document.getElementById('submitBtn');
+
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const fileName = file.name;
+                const fileSize = (file.size / (1024 * 1024)).toFixed(2);
+
+                console.log(`Selected: ${fileName} (${fileSize} MB)`);
+
+                // Validate file size
+                if (fileSize > 100) {
+                    fileHint.style.color = '#ef4444';
+                    fileHint.textContent = `⚠️ File too large: ${fileSize}MB (Max 100MB)`;
+                    submitBtn.disabled = true;
+                } else {
+                    fileHint.style.color = '#10b981';
+                    fileHint.textContent = `✓ File selected: ${fileName} (${fileSize}MB)`;
+                    submitBtn.disabled = false;
+                }
+
+                // Auto-select material type based on file extension
+                const fileExtension = fileName.toLowerCase();
+                const typeSelect = document.querySelector('[name="MaterialType"]');
+
+                if (fileExtension.endsWith('.pdf')) {
+                    typeSelect.value = 'PDF';
+                } else if (fileExtension.endsWith('.mp4') || fileExtension.endsWith('.avi') || fileExtension.endsWith('.mov')) {
+                    typeSelect.value = 'Video';
+                }
+            }
+        });
+
+        // Form submission validation
+        document.querySelector('.user-form').addEventListener('submit', function(e) {
+            const file = fileInput.files[0];
+
+            if (!file) {
+                e.preventDefault();
+                alert('Please select a file to upload!');
+                fileHint.style.color = '#ef4444';
+                fileHint.textContent = '⚠️ File is required!';
+                return false;
+            }
+
+            const fileSize = (file.size / (1024 * 1024)).toFixed(2);
+            if (fileSize > 100) {
+                e.preventDefault();
+                alert('File size exceeds 100MB limit!');
+                return false;
+            }
+
+            // Show loading state
+            submitBtn.innerHTML = '<span>⏳</span><span>Uploading...</span>';
+            submitBtn.disabled = true;
+        });
+    </script>
+</body>
+</html>

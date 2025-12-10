@@ -1,0 +1,85 @@
+﻿@{
+    ViewData["Title"] = "Create User";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - EduLearn</title>
+    <link rel="stylesheet" href="~/css/Admin/admin-pages.css">
+</head>
+<body>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="header-top">
+                <a href="/AdminDashboard/Index" class="brand-logo">
+                    <span class="logo-icon">📚</span>
+                    <span class="logo-text">EduLearn</span>
+                </a>
+                <div class="header-actions">
+                    <a href="/AdminDashboard/AllUsers" class="btn btn-outline">← Back</a>
+                    <a href="@Url.Action("Logout", "Account")" class="btn btn-secondary">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+
+            <div class="page-title-section">
+                <div class="title-content">
+                    <h1 class="page-title">Create New User</h1>
+                    <p class="page-description">Add a new user to the system</p>
+                </div>
+            </div>
+
+            <div class="form-card form-container centered">
+                <form method="post" action="/AdminDashboard/CreateUser" class="user-form">
+
+                    <div class="form-group form-row">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" class="form-input" required />
+                    </div>
+
+                    <div class="form-group form-row">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="fullName" class="form-input" required />
+                    </div>
+
+                    <div class="form-group form-row">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-input" required />
+                    </div>
+
+                    <div class="form-group form-row">
+                        <label class="form-label">Role</label>
+                        <select name="role" class="form-select">
+                            <option value="Admin">Admin</option>
+                            <option value="Student">Student</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-primary btn-large">
+                        <span class="btn-icon">💾</span>
+                        <span>Create User</span>
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="page-footer">
+        <div class="container">
+            <p>&copy; 2024 EduLearn. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

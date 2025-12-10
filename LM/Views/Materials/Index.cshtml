@@ -1,0 +1,276 @@
+﻿@model IEnumerable<LM.Models.Material>
+@{
+    ViewData["Title"] = "Manage Materials";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - EduLearn</title>
+    <link rel="stylesheet" href="~/css/Admin/admin-page2.css">
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header class="page-header">
+        <div class="container">
+            <div class="header-top">
+                <a href="/AdminDashboard/Index" class="brand-logo">
+                    <span class="logo-icon">📚</span>
+                    <span class="logo-text">EduLearn</span>
+                </a>
+                <div class="header-actions">
+                    <a href="/AdminDashboard/Index" class="btn btn-outline">← Back to Dashboard</a>
+                    <a href="@Url.Action("Logout", "Account")" class="btn btn-secondary">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Title Section -->
+            <div class="page-title-section">
+                <div class="title-content">
+                    <h1 class="page-title">Manage Materials</h1>
+                    <p class="page-description">View, edit, and manage all study materials (Videos & PDFs)</p>
+                </div>
+                <a href="@Url.Action("Create", "Materials")" class="btn btn-primary btn-large">
+                    <span class="btn-icon">➕</span>
+                    <span>Add New Material</span>
+                </a>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="table-toolbar">
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search materials...">
+                </div>
+                <div class="filter-container">
+                    <select class="filter-select" id="typeFilter">
+                        <option value="">All Types</option>
+                        <option value="Video">Video</option>
+                        <option value="PDF">PDF</option>
+                    </select>
+                    <select class="filter-select" id="gradeFilter">
+                        <option value="">All Grades</option>
+                        @foreach (var material in Model)
+                        {
+                            if (!string.IsNullOrEmpty(material.Grade?.Name))
+                            {
+                                <option value="@material.Grade.Name">@material.Grade.Name</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <!-- Materials Table Card -->
+            <div class="table-card">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <div class="th-content">
+                                        <span class="th-icon">📝</span>
+                                        <span>Title</span>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="th-content">
+                                        <span class="th-icon">🎓</span>
+                                        <span>Grade</span>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="th-content">
+                                        <span class="th-icon">📁</span>
+                                        <span>Type</span>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="th-content">
+                                        <span class="th-icon">📎</span>
+                                        <span>File</span>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="th-content">
+                                        <span class="th-icon">#️⃣</span>
+                                        <span>Order</span>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="th-content">
+                                        <span class="th-icon">📅</span>
+                                        <span>Created</span>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="th-content">
+                                        <span class="th-icon">⚙️</span>
+                                        <span>Actions</span>
+                                    </div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                @foreach (var material in Model)
+                                {
+                                    <tr class="table-row">
+                                        <td>
+                                            <div class="cell-content">
+                                                <div class="material-title">
+                                                    <strong>@material.Title</strong>
+                                                    @if (!string.IsNullOrEmpty(material.Description))
+                                                    {
+                                                        <small class="material-desc">@material.Description</small>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="cell-content">
+                                                <span class="grade-badge">@(material.Grade?.Name ?? "N/A")</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="cell-content">
+                                                @if (material.MaterialType == "Video")
+                                                {
+                                                    <span class="type-badge type-video">🎥 Video</span>
+                                                }
+                                                else if (material.MaterialType == "PDF")
+                                                {
+                                                    <span class="type-badge type-pdf">📄 PDF</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="type-badge">@material.MaterialType</span>
+                                                }
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="cell-content">
+                                                @if (!string.IsNullOrEmpty(material.FileUrl))
+                                                {
+                                                    <a href="@material.FileUrl" target="_blank" class="file-link">
+                                                        <span>📎</span>
+                                                        <span>View File</span>
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">No file</span>
+                                                }
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="cell-content">
+                                                <span class="order-number">@material.OrderIndex</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="cell-content">
+                                                <span class="date-text">@material.CreatedAt.ToString("MMM dd, yyyy")</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="cell-content actions-cell">
+                                                <a href="@Url.Action("Edit", "Materials", new { id = material.Id })"
+                                                   class="action-btn btn-edit"
+                                                   title="Edit Material">
+                                                    <span class="action-icon">✏️</span>
+                                                </a>
+                                                <a href="@Url.Action("Delete", "Materials", new { id = material.Id })"
+                                                   class="action-btn btn-delete"
+                                                   onclick="return confirm('Are you sure you want to delete this material? This action cannot be undone.')"
+                                                   title="Delete Material">
+                                                    <span class="action-icon">🗑️</span>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="7" class="empty-state">
+                                        <div class="empty-state-content">
+                                            <span class="empty-icon">📭</span>
+                                            <p>No materials found. Start by adding your first material!</p>
+                                            <a href="@Url.Action("Create", "Materials")" class="btn btn-primary">Add Material</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                @if (Model != null && Model.Any())
+                {
+                    <!-- Table Footer -->
+                    <div class="table-footer">
+                        <div class="table-info">
+                            <span>Showing @Model.Count() materials</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+        <div class="container">
+            <p>&copy; 2024 EduLearn. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            const searchValue = this.value.toLowerCase();
+            const rows = document.querySelectorAll('.table-row');
+
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchValue) ? '' : 'none';
+            });
+        });
+
+        // Type filter
+        document.getElementById('typeFilter').addEventListener('change', function() {
+            filterTable();
+        });
+
+        // Grade filter
+        document.getElementById('gradeFilter').addEventListener('change', function() {
+            filterTable();
+        });
+
+        function filterTable() {
+            const typeValue = document.getElementById('typeFilter').value.toLowerCase();
+            const gradeValue = document.getElementById('gradeFilter').value.toLowerCase();
+            const rows = document.querySelectorAll('.table-row');
+
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                const matchType = typeValue === '' || text.includes(typeValue);
+                const matchGrade = gradeValue === '' || text.includes(gradeValue);
+
+                row.style.display = (matchType && matchGrade) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

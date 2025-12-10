@@ -1,0 +1,90 @@
+﻿@model IEnumerable<LM.Models.Grade>
+@{
+    ViewData["Title"] = "All Grades";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Grades - EduLearn</title>
+    <link rel="stylesheet" href="~/css/Admin/admin-pages.css">
+</head>
+
+<body>
+    <header class="page-header">
+        <div class="container">
+            <div class="header-top">
+                <a href="/AdminDashboard/Index" class="brand-logo">
+                    <span class="logo-icon">📚</span>
+                    <span class="logo-text">EduLearn</span>
+                </a>
+                <div class="header-actions">
+                    <a href="/AdminDashboard/Index" class="btn btn-outline">← Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+
+            <div class="page-title-section">
+                <div class="title-content">
+                    <h1 class="page-title">Study Grades</h1>
+                    <p class="page-description">Manage all school grades</p>
+                </div>
+
+                <a href="/StudyGroup/CreateGrade" class="btn btn-primary btn-large">
+                    <span class="btn-icon">➕</span>
+                    <span>Add Grade</span>
+                </a>
+            </div>
+
+            <div class="table-card">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Grade</th>
+                                <th>Groups</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var grade in Model)
+                            {
+                                <tr class="table-row">
+                                    <td>@grade.Name</td>
+                                    <td>@(grade.StudyGroups?.Count() ?? 0)</td>
+                                    <td>
+                                        <div class="cell-content actions-cell">
+
+                                            <a href="/StudyGroup/EditGrade?id=@grade.Id"
+                                               class="action-btn btn-edit">
+                                                ✏️
+                                            </a>
+
+                                            <a href="/StudyGroup/DeleteGrade?id=@grade.Id"
+                                               class="action-btn btn-delete"
+                                               onclick="return confirm('Delete this grade?')">
+                                                🗑️
+                                            </a>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</body>
+</html>

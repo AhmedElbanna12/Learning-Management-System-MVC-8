@@ -1,0 +1,110 @@
+﻿@model LM.Models.Material
+
+@{
+    ViewData["Title"] = "Edit Material";
+}
+
+<link rel="stylesheet" href="~/css/Admin/admin-pages.css" />
+
+<header class="page-header">
+    <div class="container">
+        <div class="header-top">
+            <a href="/Materials/Index" class="brand-logo">
+                <span class="logo-icon">📚</span>
+                <span class="logo-text">EduLearn</span>
+            </a>
+            <div class="header-actions">
+                <a href="/Materials/Index" class="btn btn-outline">← Back</a>
+                <a href="@Url.Action("Logout", "Account")" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="main-content">
+    <div class="container">
+
+        <div class="page-title-section">
+            <h1 class="page-title">Edit Material</h1>
+            <p class="page-description">Update video or PDF material details</p>
+        </div>
+
+        <div class="form-card form-container centered">
+
+            <form asp-action="Edit" method="post" enctype="multipart/form-data" class="user-form">
+
+                @* IMPORTANT: Id *@
+                <input type="hidden" asp-for="Id" />
+
+                <div class="form-group">
+                    <label asp-for="Title"></label>
+                    <input asp-for="Title" class="form-input" required />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Description"></label>
+                    <textarea asp-for="Description" class="form-input"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="MaterialType"></label>
+                    <select asp-for="MaterialType" class="form-input">
+                        <option value="Video">Video</option>
+                        <option value="PDF">PDF</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Current File</label>
+                    @if (!string.IsNullOrEmpty(Model.FileUrl))
+                    {
+                        <a href="@Model.FileUrl" target="_blank" class="file-link">View File</a>
+                    }
+                    else
+                    {
+                        <p>No file uploaded</p>
+                    }
+                </div>
+
+                <div class="form-group">
+                    <label>Upload New File (optional)</label>
+                    <input type="file" name="file" class="form-input" />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="GradeId">Grade</label>
+                    <select asp-for="GradeId" class="form-input">
+                        @foreach (var grade in ViewBag.Grades)
+                        {
+                            <option value="@grade.Id">@grade.Name</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="OrderIndex"></label>
+                    <input asp-for="OrderIndex" type="number" class="form-input" />
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-icon">💾</span>
+                        <span>Save Changes</span>
+                    </button>
+
+                    <a href="@Url.Action("Index", "Materials")" class="btn btn-outline">Back</a>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</main>
+
+<footer class="page-footer">
+    <div class="container">
+        <p>&copy; 2024 EduLearn. All rights reserved.</p>
+    </div>
+</footer>

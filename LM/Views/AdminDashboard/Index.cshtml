@@ -1,0 +1,224 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - EduLearn</title>
+    <link rel="stylesheet" href="~/css/Admin/admin-dashboard.css">
+</head>
+<body>
+    <!-- Admin Navigation -->
+    <nav class="admin-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">📚</span>
+                <span class="brand-text">EduLearn Admin</span>
+            </div>
+            <div class="nav-actions">
+                <span class="admin-welcome">مرحباً، المسؤول</span>
+                <a href="@Url.Action("Logout", "Account")" class="btn-logout">
+                    <span>تسجيل الخروج</span>
+                    <span class="logout-icon">🚪</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard Content -->
+    <div class="dashboard-container">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <div class="header-content">
+                <h1 class="dashboard-title">لوحة التحكم الإدارية</h1>
+                <p class="dashboard-subtitle">إدارة المستخدمين، الأدوار، الاختبارات والمزيد</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <div class="stat-value">245</div>
+                        <div class="stat-label">المستخدمين</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-info">
+                        <div class="stat-value">38</div>
+                        <div class="stat-label">الاختبارات</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-info">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">المجموعات</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Management Cards -->
+        <div class="management-grid">
+            <!-- Manage Users Card -->
+            <div class="management-card">
+                <div class="card-icon-wrapper">
+                    <span class="card-icon">👥</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">إدارة المستخدمين</h3>
+                    <p class="card-description">عرض وإدارة جميع المستخدمين في النظام، إضافة مستخدمين جدد أو حذف الموجودين</p>
+                    <a href="/AdminDashboard/ManageUsers" class="card-button">
+                        <span>إدارة المستخدمين</span>
+                        <span class="btn-arrow">←</span>
+                    </a>
+                </div>
+                <div class="card-badge">
+                    <span>245 مستخدم</span>
+                </div>
+            </div>
+
+            <!-- Manage Roles Card -->
+            <div class="management-card">
+                <div class="card-icon-wrapper">
+                    <span class="card-icon">🔑</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">إدارة الأدوار</h3>
+                    <p class="card-description">إنشاء وإدارة أدوار المستخدمين والصلاحيات في النظام</p>
+                    <a href="/AdminDashboard/ManageRoles" class="card-button">
+                        <span>إدارة الأدوار</span>
+                        <span class="btn-arrow">←</span>
+                    </a>
+                </div>
+                <div class="card-badge">
+                    <span>5 أدوار</span>
+                </div>
+            </div>
+
+            <!-- Manage Quizzes Card -->
+            <div class="management-card">
+                <div class="card-icon-wrapper">
+                    <span class="card-icon">📝</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">إدارة الاختبارات</h3>
+                    <p class="card-description">إنشاء وتعديل وحذف الاختبارات والأسئلة للطلاب</p>
+                    <a href="/AdminDashboard/ManageQuizzes" class="card-button">
+                        <span>إدارة الاختبارات</span>
+                        <span class="btn-arrow">←</span>
+                    </a>
+                </div>
+                <div class="card-badge">
+                    <span>38 اختبار</span>
+                </div>
+            </div>
+
+            <!-- Manage Materials Card -->
+            <div class="management-card">
+                <div class="card-icon-wrapper">
+                    <span class="card-icon">📚</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">إدارة المواد الدراسية</h3>
+                    <p class="card-description">رفع وإدارة الفيديوهات والملفات التعليمية</p>
+                    <a href="/Materials/Index" class="card-button">
+                        <span>إدارة المواد</span>
+                        <span class="btn-arrow">←</span>
+                    </a>
+                </div>
+                <div class="card-badge">
+                    <span>156 ملف</span>
+                </div>
+            </div>
+
+            <!-- Manage Study Groups Card -->
+            <div class="management-card">
+                <div class="card-icon-wrapper">
+                    <span class="card-icon">🎯</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">إدارة المجموعات الدراسية</h3>
+                    <p class="card-description">إنشاء وإدارة المجموعات الدراسية للطلاب</p>
+                    <a href="/StudyGroup/Index" class="card-button">
+                        <span>إدارة المجموعات</span>
+                        <span class="btn-arrow">←</span>
+                    </a>
+                </div>
+                <div class="card-badge">
+                    <span>12 مجموعة</span>
+                </div>
+            </div>
+
+            <div class="management-card">
+                <div class="card-icon-wrapper">
+                    <span class="card-icon">🏫</span>
+                </div>
+
+                <div class="card-content">
+                    <h3 class="card-title">Grades</h3>
+                    <p class="card-description">Manage school study grades</p>
+
+                    <a href="/StudyGroup/Grades" class="card-button">
+                        <span>Manage Grades</span>
+                        <span class="btn-arrow">←</span>
+                    </a>
+                </div>
+            </div>
+
+
+            <!-- Reports Card -->
+            <div class="management-card">
+                <div class="card-icon-wrapper">
+                    <span class="card-icon">📊</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">التقارير والإحصائيات</h3>
+                    <p class="card-description">عرض التقارير التفصيلية وإحصائيات الأداء</p>
+                    <a href="/AdminDashboard/Reports" class="card-button">
+                        <span>عرض التقارير</span>
+                        <span class="btn-arrow">←</span>
+                    </a>
+                </div>
+                <div class="card-badge">
+                    <span>جديد</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <h2 class="section-title">إجراءات سريعة</h2>
+            <div class="actions-grid">
+                <a href="/AdminDashboard/CreateUser" class="action-btn">
+                    <span class="action-icon">➕</span>
+                    <span class="action-text">إضافة مستخدم جديد</span>
+                </a>
+                <a href="/AdminDashboard/CreateRole" class="action-btn">
+                    <span class="action-icon">🔑</span>
+                    <span class="action-text">إنشاء دور جديد</span>
+                </a>
+                <a href="/AdminDashboard/CreateQuiz" class="action-btn">
+                    <span class="action-icon">📝</span>
+                    <span class="action-text">إضافة اختبار</span>
+                </a>
+                <a href="/AdminDashboard/UploadMaterial" class="action-btn">
+                    <span class="action-icon">📤</span>
+                    <span class="action-text">رفع مادة تعليمية</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="admin-footer">
+        <div class="footer-container">
+            <p>&copy; 2024 EduLearn. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+</body>
+</html>

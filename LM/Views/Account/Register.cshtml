@@ -1,0 +1,155 @@
+﻿@using LM.ViewModel
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - EduLearn</title>
+    <link rel="stylesheet" href="~/css/Account/Register.css">
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-card">
+            <!-- Header Section -->
+            <div class="register-header">
+                <a href="@Url.Action("Index", "Home")" class="brand-logo">
+                    <span class="logo-icon">📚</span>
+                    <span class="logo-text">EduLearn</span>
+                </a>
+                <h1 class="page-title">Create a New Account</h1>
+                <p class="page-subtitle">Join our learning platform and start your educational journey</p>
+            </div>
+
+            <!-- Registration Form -->
+            <form asp-action="Register" asp-controller="Account" method="post" class="register-form">
+                <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+                <!-- Full Name Field -->
+                <div class="form-group">
+                    <label asp-for="FullName" class="form-label">
+                        <span class="label-icon">👤</span>
+                        <span class="label-text">Full Name</span>
+                    </label>
+                    <input asp-for="FullName"
+                           type="text"
+                           class="form-input"
+                           placeholder="Enter your full name"
+                           required
+                           autofocus />
+                    <span asp-validation-for="FullName" class="validation-error"></span>
+                </div>
+
+                <!-- Email Field -->
+                <div class="form-group">
+                    <label asp-for="Email" class="form-label">
+                        <span class="label-icon">📧</span>
+                        <span class="label-text">Email</span>
+                    </label>
+                    <input asp-for="Email"
+                           type="email"
+                           class="form-input"
+                           placeholder="Enter your email"
+                           required />
+                    <span asp-validation-for="Email" class="validation-error"></span>
+                </div>
+
+                <!-- Password Field -->
+                <div class="form-group">
+                    <label asp-for="Password" class="form-label">
+                        <span class="label-icon">🔒</span>
+                        <span class="label-text">Password</span>
+                    </label>
+                    <input asp-for="Password"
+                           type="password"
+                           class="form-input"
+                           placeholder="Create a strong password"
+                           required />
+                    <span asp-validation-for="Password" class="validation-error"></span>
+                    <div class="field-hint">
+                        <small>Must be at least 8 characters and include letters and numbers</small>
+                    </div>
+                </div>
+
+                <!-- Confirm Password Field -->
+                <div class="form-group">
+                    <label asp-for="ConfirmPassword" class="form-label">
+                        <span class="label-icon">🔒</span>
+                        <span class="label-text">Confirm Password</span>
+                    </label>
+                    <input asp-for="ConfirmPassword"
+                           type="password"
+                           class="form-input"
+                           placeholder="Re-enter your password"
+                           required />
+                    <span asp-validation-for="ConfirmPassword" class="validation-error"></span>
+                </div>
+
+                <!-- Terms Checkbox -->
+                <div class="form-group">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="AgreeToTerms" class="checkbox-input" required />
+                        <span class="checkbox-mark"></span>
+                        <span class="checkbox-label">
+                            I agree to the <a href="#" class="link-primary">Terms & Conditions</a> and <a href="#" class="link-primary">Privacy Policy</a>
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-submit">
+                    <span class="btn-text">Create Account</span>
+                    <span class="btn-icon">→</span>
+                </button>
+
+                <!-- Divider -->
+                <div class="divider">
+                    <span class="divider-text">or</span>
+                </div>
+
+                <!-- Social Login Options (Optional) -->
+                <div class="social-buttons">
+                    <button type="button" class="btn-social btn-google">
+                        <span class="social-icon">🔍</span>
+                        <span>Sign up with Google</span>
+                    </button>
+                    <button type="button" class="btn-social btn-microsoft">
+                        <span class="social-icon">🪟</span>
+                        <span>Sign up with Microsoft</span>
+                    </button>
+                </div>
+
+                <!-- Login Link -->
+                <div class="form-footer">
+                    <p class="footer-text">
+                        Already have an account?
+                        <a href="@Url.Action("Login", "Account")" class="link-primary link-bold">Login</a>
+                    </p>
+                </div>
+            </form>
+
+            <!-- Back to Home -->
+            <div class="back-home">
+                <a href="@Url.Action("Index", "Home")" class="link-secondary">
+                    <span class="arrow-icon">←</span>
+                    <span>Back to Home</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Decorative Elements -->
+        <div class="decoration decoration-1"></div>
+        <div class="decoration decoration-2"></div>
+        <div class="decoration decoration-3"></div>
+    </div>
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
+</body>
+</html>
